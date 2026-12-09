@@ -39,7 +39,25 @@ jobs:
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npx cap init "Absen SMPN65" com.smpn65.absen --web-dir=www
           npx cap add android
+          cat > capacitor.config.ts << 'EOF'
+          import type { CapacitorConfig } from '@capacitor/cli';
+          const config: CapacitorConfig = {
+            appId: 'com.smpn65.absen',
+            appName: 'Absen SMPN65',
+            webDir: 'www',
+            server: {
+              cleartext: true,
+              allowNavigation: ['script.google.com', '*.google.com', '*.googleapis.com', '*.gstatic.com']
+            },
+            android: {
+              allowMixedContent: true
+            }
+          };
+          export default config;
+          EOF
           npx cap sync android
+          sed -i 's/android:usesCleartextTraffic="false"/android:usesCleartextTraffic="true"/g' android/app/src/main/AndroidManifest.xml
+          grep -q "usesCleartextTraffic" android/app/src/main/AndroidManifest.xml || sed -i 's/<application/<application android:usesCleartextTraffic="true"/' android/app/src/main/AndroidManifest.xml
 
       - name: Build APK
         run: |
