@@ -1,23 +1,21 @@
 name: Build APK Absen Siswa SMPN 65
-
 on:
-  workflow_dispatch:
   push:
     branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout kode
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      - name: Setup Java 17
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
@@ -26,20 +24,26 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Install & Sync Capacitor Android
+      - name: Buat Project Android dari HTML
         run: |
-          npm install
+          npm install -g @capacitor/cli
+          mkdir -p apk-app
+          cp index.html apk-app/ || cp "index.html (2).html" apk-app/index.html || cp *.html apk-app/index.html
+          cd apk-app
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init "Absen SMPN65" com.smpn65.absen --web-dir=.
           npx cap add android
           npx cap sync android
 
-      - name: Build Debug APK
+      - name: Build APK
         run: |
-          cd android
+          cd apk-app/android
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Upload APK Artifact
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Absen-Siswa-SMPN65-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: apk-absen-smpn65
+          path: apk-app/android/app/build/outputs/apk/debug/app-debug.apk
