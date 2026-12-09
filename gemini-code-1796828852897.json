@@ -1,0 +1,9 @@
+{
+  "appId": "id.sch.smpn65bandung.absensiswa",
+  "appName": "Absen Siswa SMPN 65",
+  "webDir": "www",
+  "server": {
+    "url": "https://script.google.com/macros/s/URL_WEB_APP_GAS_ANDA/exec",
+    "cleartext": false
+  }
+}
