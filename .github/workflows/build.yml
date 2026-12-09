@@ -21,14 +21,13 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Buat Project Android dari HTML
         run: |
           npm install -g @capacitor/cli
           mkdir -p apk-app
-          cp index.html apk-app/ || cp "index.html (2).html" apk-app/index.html || cp *.html apk-app/index.html
+          HTML_FILE=$(ls *.html | head -n 1)
+          echo "Pakai file: $HTML_FILE"
+          cp "$HTML_FILE" apk-app/index.html
           cd apk-app
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
