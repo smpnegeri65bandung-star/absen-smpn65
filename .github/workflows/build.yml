@@ -46,7 +46,8 @@ jobs:
             "webDir": "www",
             "server": {
               "cleartext": true,
-              "allowNavigation": ["script.google.com", "*.google.com", "*.googleapis.com", "*.gstatic.com"]
+            "allowNavigation": ["script.google.com", "*.google.com", "*.googleapis.com", "*.gstatic.com", "script.googleusercontent.com", "*.googleusercontent.com", "*.googleusercontent.com"]
+            
             },
             "android": {
               "allowMixedContent": true
