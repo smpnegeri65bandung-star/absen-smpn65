@@ -24,14 +24,14 @@ jobs:
       - name: Buat Project Android dari HTML
         run: |
           npm install -g @capacitor/cli
-          mkdir -p apk-app
+          mkdir -p apk-app/www
           HTML_FILE=$(ls *.html | head -n 1)
           echo "Pakai file: $HTML_FILE"
-          cp "$HTML_FILE" apk-app/index.html
+          cp "$HTML_FILE" apk-app/www/index.html
           cd apk-app
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "Absen SMPN65" com.smpn65.absen --web-dir=.
+          npx cap init "Absen SMPN65" com.smpn65.absen --web-dir=www
           npx cap add android
           npx cap sync android
 
