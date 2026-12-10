@@ -3,7 +3,7 @@
   "appName": "Absen Siswa SMPN 65",
   "webDir": "www",
   "server": {
-    "url": "https://script.google.com/macros/s/URL_WEB_APP_GAS_ANDA/exec",
+    "url": "https://script.google.com/macros/s/AKfycbySSTDMyKt9CiRg7wfmkFaVHPdA86XkFoa4wDmjUOuDOBa3BQ4oyf1SVCgQYGI8tu-9/exec",
     "cleartext": false
   }
 }
