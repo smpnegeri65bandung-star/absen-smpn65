@@ -39,6 +39,7 @@ jobs:
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npx cap init "Absen SMPN65" com.smpn65.absen --web-dir=www
           npx cap add android
+                    python3 -c "import pathlib; p=pathlib.Path('android/app/src/main/AndroidManifest.xml'); t=p.read_text(); t=t.replace('<uses-permission android:name=\"android.permission.INTERNET\" />', '<uses-permission android:name=\"android.permission.INTERNET\" />\n    <uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\" />\n    <uses-permission android:name=\"android.permission.ACCESS_COARSE_LOCATION\" />'); p.write_text(t); print('OK')"
                     cat > capacitor.config.json << 'EOF'
           {
             "appId": "com.smpn65.absen",
